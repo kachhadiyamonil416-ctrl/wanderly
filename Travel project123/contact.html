@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wanderly — Contact</title>
+
+  <link rel="icon" href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect rx="12" width="64" height="64" fill="%23007ACC"/><path d="M12 38c4-7 12-12 20-12s16 5 20 12" stroke="%23fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><span class="logo-mark">✈️</span><span class="logo-text">Wanderly</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+        <span class="hamburger"></span>
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a class="active" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container contact-page">
+    <h1>Contact us</h1>
+    <p class="lead">Have questions or want to plan a trip? Fill in the form and we'll respond soon.</p>
+
+    <div class="grid contact-grid">
+      <!-- FORM (Design only; no backend) -->
+      <form class="contact-form" method="post" novalidate>
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" placeholder="Your name" required>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+        <fieldset class="fieldset-inline" aria-labelledby="gender-legend">
+          <legend id="gender-legend">Gender</legend>
+          <label><input type="radio" name="gender" value="female"> Female</label>
+          <label><input type="radio" name="gender" value="male"> Male</label>
+          <label><input type="radio" name="gender" value="other"> Other</label>
+        </fieldset>
+
+        <label for="country">Country</label>
+        <select id="country" name="country" required>
+          <option value="">Select your country</option>
+          <option>India</option>
+          <option>United States</option>
+          <option>United Kingdom</option>
+          <option>Australia</option>
+          <option>Canada</option>
+        </select>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="6" placeholder="Tell us about your travel plans..."></textarea>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <button type="reset" class="btn btn-ghost">Reset</button>
+        </div>
+      </form>
+
+      <!-- CONTACT DETAILS -->
+      <aside class="contact-info" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Professional contact</h2>
+        <p><strong>Email</strong><br><a href="mailto:kachhadiyamonil416@gmail.com">kachhadiyamonil416@gmail.com</a></p>
+        <p><strong>Phone</strong><br>+91 6355642961</p>
+
+        <div class="contact-socials">
+          <a href="#" title="Instagram"><i class="fab fa-instagram"></i> @wanderly</a>
+          <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i> /wanderly</a>
+          <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i> Wanderly</a>
+          <a href="#" title="Twitter"><i class="fab fa-twitter"></i> @wanderly</a>
+        </div>
+
+       <div class="map-placeholder map-static" aria-hidden="false" role="img" aria-label="Map placeholder">
+         <img src="map.jpg" alt="Map placeholder image" alt="Map showing our office location (placeholder)" width="300" height="200"/>
+         <div class="map-caption">Find Us Here – Map Coming Soon</div>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year-contact"></span> Wanderly — Contact</p>
+      <div class="socials" aria-hidden="true">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.getElementById('year-contact').textContent = new Date().getFullYear();
+      const toggle = document.querySelector('.nav-toggle');
+      const nav = document.getElementById('main-nav');
+      if (toggle) {
+        toggle.addEventListener('click', function () {
+          const expanded = this.getAttribute('aria-expanded') === 'true';
+          this.setAttribute('aria-expanded', String(!expanded));
+          nav.classList.toggle('open');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

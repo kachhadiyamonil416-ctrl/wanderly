@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wanderly — Home</title>
+
+  <!-- favicon embedded as tiny SVG data URL -->
+  <link rel="icon" href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect rx="12" width="64" height="64" fill="%23007ACC"/><path d="M12 38c4-7 12-12 20-12s16 5 20 12" stroke="%23fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- main stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- SITE HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Wanderly home">
+        <span class="logo-mark" aria-hidden="true">✈️</span>
+        <span class="logo-text">Wanderly</span>
+      </a>
+
+      <!-- accessible nav; mobile toggle is managed by JS -->
+      <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+        <span class="hamburger"></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a class="active" href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <!-- HERO: left text + right image on wide screens -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="fade-in">Explore the world — thoughtfully</h1>
+          <p class="lead fade-in delay-1">Curated trips, local guides and small-group experiences designed for meaningful travel.</p>
+          <p class="hero-ctas fade-in delay-2">
+            <a class="btn btn-primary" href="about.html">Learn more</a>
+            <a class="btn btn-ghost" href="contact.html">Contact us</a>
+          </p>
+        </div>
+
+        <figure class="hero-figure fade-in delay-3" aria-hidden="false">
+          <img src="hero.jpg" alt="Sunset over a coastline with a small boat" />
+          <figcaption class="sr-only">Sunset coastline</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- FEATURED DESTINATIONS -->
+    <section class="featured container">
+      <header class="section-header">
+        <h2>Featured destinations</h2>
+        <p class="section-sub">Handpicked spots for different tastes: mountains, beaches, and vibrant cities.</p>
+      </header>
+
+      <div class="cards grid">
+        <article class="card fade-in delay-4">
+          <img src="dest1.jpg" alt="Mountain peaks and green valley" class="card-img" />
+          <div class="card-body">
+            <h3 class="card-title">Alpine Escape</h3>
+            <p class="card-text">Hike pristine trails and sleep in mountain lodges with breathtaking views.</p>
+            <a class="card-link" href="alpine.html" class="card-link">Read more →</a>
+          </div>
+        </article>
+
+        <article class="card fade-in delay-4">
+          <img src="dest2.jpg" alt="Tropical beach and palm trees" class="card-img" />
+          <div class="card-body">
+            <h3 class="card-title">Tropical Shores</h3>
+            <p class="card-text">White sand beaches, great snorkeling, and relaxed island time.</p>
+            <a class="card-link" href="tropical.html"class="card-link">Read more →</a>
+          </div>
+        </article>
+
+        <article class="card fade-in delay-4">
+          <img src="dest3.jpg" alt="City skyline at dusk" class="card-img" />
+          <div class="card-body">
+            <h3 class="card-title">City Culture</h3>
+            <p class="card-text">Food markets, museums, and late-night jazz — a city that never sleeps.</p>
+            <a class="card-link" href="city.html"class="card-link">Read more →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- QUICK CONTACT STRIP -->
+    <section class="contact-strip">
+      <div class="container">
+        <p>Ready to plan your next trip? <a href="contact.html">Get in touch →</a></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Wanderly — All rights reserved.</p>
+      <div class="socials" aria-hidden="true">
+        <a aria-label="Visit our Instagram" href="#"><i class="fab fa-instagram"></i></a>
+        <a aria-label="Visit our Facebook" href="#"><i class="fab fa-facebook-f"></i></a>
+        <a aria-label="Visit our LinkedIn" href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a aria-label="Visit our Twitter" href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Small script: mobile menu toggle + set year + reveal animations -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // set current year in footer
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // mobile nav toggle
+      const toggle = document.querySelector('.nav-toggle');
+      const nav = document.getElementById('main-nav');
+      toggle.addEventListener('click', function () {
+        const expanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', String(!expanded));
+        nav.classList.toggle('open');
+      });
+
+      // add 'visible' to animate fade-in elements (CSS handles the animation)
+      document.querySelectorAll('.fade-in').forEach((el) => el.classList.add('visible'));
+      document.querySelectorAll('.delay-1').forEach((el) => el.classList.add('visible'));
+      document.querySelectorAll('.delay-2').forEach((el) => el.classList.add('visible'));
+      document.querySelectorAll('.delay-3').forEach((el) => el.classList.add('visible'));
+      document.querySelectorAll('.delay-4').forEach((el) => el.classList.add('visible'));
+    });
+  </script>
+</body>
+</html>

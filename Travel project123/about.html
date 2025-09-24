@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wanderly — About</title>
+
+  <link rel="icon" href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect rx="12" width="64" height="64" fill="%23007ACC"/><path d="M12 38c4-7 12-12 20-12s16 5 20 12" stroke="%23fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><span class="logo-mark">✈️</span><span class="logo-text">Wanderly</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+        <span class="hamburger"></span>
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a class="active" href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- About hero with big background image (set in CSS via .about-hero) -->
+  <section class="about-hero">
+    <div class="overlay"></div>
+    <div class="container about-hero-inner">
+      <h1>About Wanderly</h1>
+      <p class="lead">We craft authentic travel experiences that connect you with local cultures and nature.</p>
+    </div>
+  </section>
+
+  <main class="container about-content">
+    <section class="grid about-grid">
+      <article>
+        <h2>Mission</h2>
+        <p>To create small-group, low-impact journeys that celebrate local people, food and nature.</p>
+      </article>
+
+      <article>
+        <h2>Vision</h2>
+        <p>To inspire travelers to act respectfully and leave positive effects on places they visit.</p>
+      </article>
+
+      <article>
+        <h2>Why Choose Us</h2>
+        <ul>
+          <li>Handpicked local partners</li>
+          <li>Small group sizes — deeper experiences</li>
+          <li>Sustainable & responsible choices</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="values">
+      <h2>Our approach</h2>
+      <p>We prioritize authentic experiences, work directly with small businesses, and design itineraries that put people and environment first.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year-about"></span> Wanderly — About</p>
+      <div class="socials" aria-hidden="true">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // make header nav accessible on small screens and set year
+    document.addEventListener('DOMContentLoaded', function () {
+      document.getElementById('year-about').textContent = new Date().getFullYear();
+      const toggle = document.querySelector('.nav-toggle');
+      const nav = document.getElementById('main-nav');
+      if (toggle) {
+        toggle.addEventListener('click', function () {
+          const expanded = this.getAttribute('aria-expanded') === 'true';
+          this.setAttribute('aria-expanded', String(!expanded));
+          nav.classList.toggle('open');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
